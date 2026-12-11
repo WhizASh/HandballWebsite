@@ -1,0 +1,931 @@
+/* Standball Interactive Motion Graphics Playbook
+   Harmonizes with white-navy-tab palette tokens and system.css 12-column grid.
+   Loop cycle strictly locked to 3.2s; compositor-only properties animated. */
+
+.court-play {
+  --m-cycle: 3.2s;
+  --cp-ink: var(--ink, #1f2b4d);
+  --cp-bg: var(--bg, #ffffff);
+  --cp-surface: var(--surface, #f4f4f2);
+  --cp-muted: var(--muted, #5c647a);
+  --cp-accent: var(--accent, #f7941d);
+  --cp-line: var(--line, rgb(31 43 77 / 0.12));
+  --cp-line-strong: var(--line-strong, rgb(31 43 77 / 0.22));
+  --cp-r-sm: var(--r-sm, 8px);
+  --cp-r-md: var(--r-md, 12px);
+  --cp-r-lg: var(--r-lg, 20px);
+}
+
+/* ---------------------------------------------------------- Left copy column */
+.court-play__copy {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.court-play__head {
+  margin-bottom: 0;
+  gap: 8px;
+}
+
+.court-play__intro {
+  margin: 0;
+  color: var(--cp-ink);
+  font-size: var(--t-body, 16px);
+  line-height: 1.45;
+  max-width: 52ch;
+}
+
+/* ----------------------------------------------------------- 5-Phase selector */
+.phase-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.phase-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--cp-r-sm);
+  border: 1px solid var(--cp-line-strong);
+  background: var(--cp-bg);
+  color: var(--cp-ink);
+  font: 500 14px/1.25 var(--font-text, system-ui, sans-serif);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.phase-tab:nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+.phase-tab:hover {
+  background: var(--cp-surface);
+  border-color: var(--cp-ink);
+}
+
+.phase-tab:focus-visible,
+.phase-tab--active:focus-visible {
+  outline: 3px solid #1f2b4d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffffff;
+}
+
+.phase-tab__num {
+  flex: none;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cp-muted);
+  letter-spacing: 0.02em;
+}
+
+.phase-tab__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phase-tab--active {
+  background: var(--cp-ink);
+  color: #ffffff;
+  border-color: var(--cp-ink);
+  box-shadow: inset 4px 0 0 0 var(--cp-accent);
+  padding-left: 14px;
+}
+
+.phase-tab--active:hover {
+  background: var(--cp-ink);
+  color: #ffffff;
+  border-color: var(--cp-ink);
+}
+
+.phase-tab--active .phase-tab__num {
+  color: #ffd089;
+}
+
+/* -------------------------------------------------------- Active detail block */
+.phase-detail {
+  display: grid;
+  gap: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: var(--s-2) 0 0;
+  margin-top: var(--s-3);
+}
+
+.phase-detail__text {
+  margin: 0;
+  color: var(--cp-ink);
+  font-size: var(--t-body, 16px);
+  line-height: 1.45;
+}
+
+.phase-detail__tags {
+  padding: 0;
+  margin: var(--s-2) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+
+.phase-detail__tag {
+  display: inline;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cp-muted);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  font-size: var(--t-label, 13px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ----------------------------------------------------------- Right SVG stage */
+.court-play__stage {
+  min-width: 0;
+  width: 100%;
+}
+
+.court-stage {
+  --m-cycle: 3.2s;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: min(580px, var(--ly-fit, 580px));
+  border-radius: var(--cp-r-lg);
+  background: #111c36;
+  border: 1px solid var(--cp-line-strong);
+  overflow: hidden;
+}
+
+.court-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Pause / Play button inside top-right corner of court stage */
+.court-stage__pause {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: auto;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(31 43 77 / 0.22);
+  background: #ffffff;
+  color: #1f2b4d;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.court-stage__pause::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+.court-stage__pause:hover {
+  background: #f4f4f2;
+  transform: scale(1.04);
+}
+
+.court-stage__pause:focus-visible {
+  outline: 3px solid #ffd089;
+  outline-offset: 2px;
+}
+
+.court-stage__pause[aria-pressed="true"] {
+  background: #f7941d;
+  color: #1f2b4d;
+  border-color: #ffd089;
+}
+
+/* Pause state halts all CSS keyframe animations cleanly in place */
+.court-stage[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* ------------------------------------------------ Static defaults (SSR & PRM) */
+/* Base states ensure peak clarity when paused at t=0 or under reduced motion */
+.setup-ring,
+.setup-corners,
+.setup-facing,
+.setup-ball,
+.attack-target-zone,
+.attack-impact-ring,
+.attack-arc-sweep,
+.attack-thrower,
+.attack-ball,
+.attack-trail,
+.defense-shield,
+.defense-intercept-ring,
+.defense-player,
+.defense-ball,
+.switch-arc,
+.switch-center-ring,
+.switch-team-a,
+.switch-team-b,
+.ref-beams,
+.ref-boundaries,
+.ref-wave,
+.ref-crest {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Static mid-flight placements so reduced-motion view is unmistakably clear */
+.attack-ball {
+  transform: translate(492px, 164px);
+}
+.attack-trail--1 {
+  transform: translate(450px, 168px);
+  opacity: 0.72;
+}
+.attack-trail--2 {
+  transform: translate(408px, 178px);
+  opacity: 0.45;
+}
+.defense-ball {
+  transform: translate(460px, 224px);
+}
+
+/* ============================================================================
+   COMPOSITOR-ONLY 3.2s LOOP ANIMATIONS (only when motion is preferred)
+   ============================================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Phase 01: Court setup */
+  .setup-ring--a {
+    animation: sb-setup-ring var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .setup-ring--b {
+    animation: sb-setup-ring var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) -1.6s infinite;
+  }
+
+  .setup-corners {
+    animation: sb-soft-pulse var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .setup-facing {
+    animation: sb-facing-nudge var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .setup-ball {
+    animation: sb-ball-poise var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  /* Phase 02: Precision attack */
+  .attack-thrower {
+    animation: sb-thrower-step var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .attack-arc-sweep {
+    animation: sb-arc-reveal var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .attack-ball {
+    animation: sb-attack-flight var(--m-cycle, 3.2s) linear infinite;
+  }
+
+  .attack-trail--1 {
+    animation: sb-attack-trail-1 var(--m-cycle, 3.2s) linear infinite;
+  }
+
+  .attack-trail--2 {
+    animation: sb-attack-trail-2 var(--m-cycle, 3.2s) linear infinite;
+  }
+
+  .attack-target-zone {
+    animation: sb-target-glow var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .attack-impact-ring {
+    animation: sb-impact-ring var(--m-cycle, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Phase 03: Reactive defense */
+  .defense-ball {
+    animation: sb-defense-flight var(--m-cycle, 3.2s) linear infinite;
+  }
+
+  .defense-shield {
+    animation: sb-shield-pulse var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .defense-intercept-ring {
+    animation: sb-intercept-ring var(--m-cycle, 3.2s) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .defense-player--intercept {
+    animation: sb-def-intercept var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .defense-player--evade-top {
+    animation: sb-def-evade-top var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .defense-player--evade-bot {
+    animation: sb-def-evade-bot var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .defense-player--anchor {
+    animation: sb-def-anchor var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Phase 04: Phase switch */
+  .switch-arc--top {
+    animation: sb-switch-top var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .switch-arc--bot {
+    animation: sb-switch-bot var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .switch-center-ring {
+    animation: sb-center-spin var(--m-cycle, 3.2s) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  .switch-team-a {
+    animation: sb-team-a-drop var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  .switch-team-b {
+    animation: sb-team-b-push var(--m-cycle, 3.2s) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  /* Phase 05: Referee control */
+  .ref-wave--1 {
+    animation: sb-ref-wave var(--m-cycle, 3.2s) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+
+  .ref-wave--2 {
+    animation: sb-ref-wave var(--m-cycle, 3.2s) cubic-bezier(0.2, 0.7, 0.3, 1) -1.06s infinite;
+  }
+
+  .ref-wave--3 {
+    animation: sb-ref-wave var(--m-cycle, 3.2s) cubic-bezier(0.2, 0.7, 0.3, 1) -2.12s infinite;
+  }
+
+  .ref-boundaries {
+    animation: sb-ref-boundary var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .ref-beams {
+    animation: sb-soft-pulse var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+
+  .ref-crest {
+    animation: sb-ref-crest var(--m-cycle, 3.2s) ease-in-out infinite;
+  }
+}
+
+/* Explicit reduced-motion guarantee */
+@media (prefers-reduced-motion: reduce) {
+  .court-stage * {
+    animation: none !important;
+  }
+  .court-stage__pause {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   KEYFRAMES (GPU transform / opacity / clip-path only)
+   ============================================================================ */
+
+/* Phase 01 */
+@keyframes sb-setup-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  55% {
+    transform: scale(1.42);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+}
+
+@keyframes sb-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sb-facing-nudge {
+  0%,
+  100% {
+    transform: scaleX(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleX(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-ball-poise {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(4px, 0px) scale(1.1);
+  }
+}
+
+/* Phase 02: Quadratic Bezier M 294 218 Q 492 98 688 242 sampled cleanly */
+@keyframes sb-thrower-step {
+  0%,
+  100% {
+    transform: translate(0px, 0px);
+  }
+  18% {
+    transform: translate(-8px, 0px);
+  }
+  38% {
+    transform: translate(14px, -2px);
+  }
+  72% {
+    transform: translate(10px, -1px);
+  }
+}
+
+@keyframes sb-arc-reveal {
+  0% {
+    clip-path: inset(0 62% 0 0);
+    opacity: 0.72;
+  }
+  14% {
+    clip-path: inset(0 62% 0 0);
+    opacity: 0.9;
+  }
+  66% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 0.78;
+  }
+  100% {
+    clip-path: inset(0 62% 0 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes sb-attack-flight {
+  0%,
+  12% {
+    transform: translate(294px, 218px) scale(1);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(373px, 181px) scale(1.06);
+    opacity: 1;
+  }
+  34% {
+    transform: translate(452px, 164px) scale(1.12);
+    opacity: 1;
+  }
+  46% {
+    transform: translate(531px, 169px) scale(1.1);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(610px, 195px) scale(1.04);
+    opacity: 1;
+  }
+  68% {
+    transform: translate(688px, 242px) scale(1);
+    opacity: 1;
+  }
+  86% {
+    transform: translate(688px, 242px) scale(0.94);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(294px, 218px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-attack-trail-1 {
+  0%,
+  14% {
+    transform: translate(294px, 218px) scale(0.8);
+    opacity: 0.35;
+  }
+  26% {
+    transform: translate(373px, 181px) scale(0.95);
+    opacity: 0.75;
+  }
+  38% {
+    transform: translate(452px, 164px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(531px, 169px) scale(0.95);
+    opacity: 0.75;
+  }
+  62% {
+    transform: translate(610px, 195px) scale(0.9);
+    opacity: 0.65;
+  }
+  72% {
+    transform: translate(688px, 242px) scale(0.6);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translate(294px, 218px) scale(0.8);
+    opacity: 0.35;
+  }
+}
+
+@keyframes sb-attack-trail-2 {
+  0%,
+  18% {
+    transform: translate(294px, 218px) scale(0.7);
+    opacity: 0.2;
+  }
+  30% {
+    transform: translate(373px, 181px) scale(0.85);
+    opacity: 0.5;
+  }
+  42% {
+    transform: translate(452px, 164px) scale(0.9);
+    opacity: 0.55;
+  }
+  54% {
+    transform: translate(531px, 169px) scale(0.85);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translate(610px, 195px) scale(0.75);
+    opacity: 0.4;
+  }
+  76% {
+    transform: translate(688px, 242px) scale(0.5);
+    opacity: 0.1;
+  }
+  100% {
+    transform: translate(294px, 218px) scale(0.7);
+    opacity: 0.2;
+  }
+}
+
+@keyframes sb-target-glow {
+  0%,
+  55% {
+    opacity: 0.72;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes sb-impact-ring {
+  0%,
+  60% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+  72% {
+    transform: scale(1.38);
+    opacity: 0.95;
+  }
+  92% {
+    transform: scale(1.65);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+}
+
+/* Phase 03: Reactive defense */
+@keyframes sb-defense-flight {
+  0%,
+  10% {
+    transform: translate(284px, 268px) scale(1);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(374px, 236px) scale(1.06);
+    opacity: 1;
+  }
+  46% {
+    transform: translate(461px, 226px) scale(1.06);
+    opacity: 1;
+  }
+  62% {
+    transform: translate(546px, 238px) scale(0.98);
+    opacity: 1;
+  }
+  84% {
+    transform: translate(546px, 238px) scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(284px, 268px) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-shield-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.65;
+  }
+  58% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-intercept-ring {
+  0%,
+  52% {
+    transform: scale(0.72);
+    opacity: 0.4;
+  }
+  66% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  88% {
+    transform: scale(1.6);
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(0.72);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sb-def-intercept {
+  0%,
+  14% {
+    transform: translate(0px, 0px);
+  }
+  58%,
+  78% {
+    transform: translate(-18px, -14px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes sb-def-evade-top {
+  0%,
+  18% {
+    transform: translate(0px, 0px);
+  }
+  58%,
+  78% {
+    transform: translate(12px, -20px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes sb-def-evade-bot {
+  0%,
+  18% {
+    transform: translate(0px, 0px);
+  }
+  58%,
+  78% {
+    transform: translate(10px, 20px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes sb-def-anchor {
+  0%,
+  20% {
+    transform: translate(0px, 0px);
+  }
+  58%,
+  78% {
+    transform: translate(-12px, 0px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+/* Phase 04: Continuous phase switch */
+@keyframes sb-switch-top {
+  0%,
+  100% {
+    transform: translate(8px, 0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-12px, 0px);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-switch-bot {
+  0%,
+  100% {
+    transform: translate(-8px, 0px);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(12px, 0px);
+    opacity: 1;
+  }
+}
+
+@keyframes sb-center-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sb-team-a-drop {
+  0%,
+  100% {
+    transform: translate(14px, 0px);
+  }
+  50% {
+    transform: translate(-22px, 0px);
+  }
+}
+
+@keyframes sb-team-b-push {
+  0%,
+  100% {
+    transform: translate(16px, 0px);
+  }
+  50% {
+    transform: translate(-26px, 0px);
+  }
+}
+
+/* Phase 05: Referee control */
+@keyframes sb-ref-wave {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0.05;
+  }
+}
+
+@keyframes sb-ref-boundary {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sb-ref-crest {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE ADJUSTMENTS (Tablet <= 1023px, Mobile <= 767px)
+   ============================================================================ */
+@media (max-width: 1023px) {
+  .court-play {
+    row-gap: var(--s-3);
+  }
+
+  .court-play__copy {
+    gap: var(--s-3);
+  }
+
+  .phase-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .phase-tab {
+    width: auto;
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .phase-tab:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .court-stage {
+    max-height: 340px;
+  }
+}
+
+@media (max-width: 767px) {
+  .court-play {
+    row-gap: var(--s-3);
+  }
+
+  .court-play__copy {
+    gap: 10px;
+  }
+
+  .court-play__head {
+    gap: 6px;
+  }
+
+  .court-play__intro {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .phase-tabs {
+    gap: 6px;
+  }
+
+  .phase-tab {
+    min-height: 44px;
+    padding: 6px 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .phase-tab--active {
+    padding-left: 12px;
+  }
+
+  .phase-detail {
+    padding: var(--s-2) 0 0;
+    margin-top: var(--s-2);
+  }
+
+  .phase-detail__text {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .court-stage {
+    aspect-ratio: 16 / 10;
+    max-height: 230px;
+  }
+}

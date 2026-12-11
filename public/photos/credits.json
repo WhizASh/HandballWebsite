@@ -1,0 +1,49 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f66193667-1280.jpg",
+   "files": [
+    "photo-f66193667-500.jpg",
+    "photo-f66193667-960.jpg",
+    "photo-f66193667-1280.jpg"
+   ],
+   "id": "f66193667",
+   "alt": "Sydney Japanese International School Official School ground",
+   "by": "User:Miyoko Ryan (of Sydney Japanese International School)",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sydney_Japanese_International_School_Official_School_ground.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f116463648-960.jpg",
+   "files": [
+    "photo-f116463648-500.jpg",
+    "photo-f116463648-960.jpg"
+   ],
+   "id": "f116463648",
+   "alt": "Running Barefoot",
+   "by": "Liji Jinaraj",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Running_Barefoot.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f103425809.jpg",
+   "files": [
+    "photo-f103425809-500.jpg",
+    "photo-f103425809-960.jpg",
+    "photo-f103425809.jpg"
+   ],
+   "id": "f103425809",
+   "alt": "Man running track and field",
+   "by": "ThoroughlyReviewed",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Man_running_track_and_field.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
